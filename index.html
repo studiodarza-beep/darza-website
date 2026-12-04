@@ -711,6 +711,156 @@ function darzaSelect(index) {
 <footer>
     <p>DARZA © 2026</p>
 </footer>
+<style>
+#darza-popup {
+    border: none;
+    padding: 0;
+    width: min(520px, 92vw);
+    max-height: 90vh;
+    background: #f3efe6;
+    color: #691d29;
+    margin: auto;
+}
 
+#darza-popup::backdrop {
+    background: rgba(25, 12, 12, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.darza-popup-content {
+    padding: 45px 35px;
+    position: relative;
+    text-align: center;
+}
+
+.darza-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #691d29;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.darza-popup-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+#popup-product-name {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+#popup-product-description {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.darza-popup-detail {
+    border-top: 1px solid #d6c6ab;
+    padding: 20px 0;
+    font-size: 13px;
+}
+
+.darza-popup-order {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: #691d29;
+    color: #f3efe6;
+    border: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.darza-popup-signature {
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 25px;
+    font-size: 16px;
+}
+</style>
+
+<dialog id="darza-popup"
+        aria-labelledby="popup-product-name">
+
+    <div class="darza-popup-content">
+
+        <button type="button"
+            class="darza-popup-close"
+            aria-label="Close"
+            onclick="document.getElementById('darza-popup').close()">
+            &times;
+        </button>
+
+        <p class="darza-popup-label">
+            THE SIGNATURE COLLECTION
+        </p>
+
+        <h2 id="popup-product-name"></h2>
+
+        <p id="popup-product-description"></p>
+
+        <div class="darza-popup-detail">
+            PRODUCT DETAILS — COMING SOON
+        </div>
+
+        <button class="darza-popup-order" disabled>
+            REQUEST VIA WHATSAPP
+        </button>
+
+        <p class="darza-popup-signature">
+            Made for your space.
+        </p>
+
+    </div>
+
+</dialog>
+
+<script>
+const darzaPopup = document.getElementById('darza-popup');
+
+const darzaProductName =
+    document.getElementById('darza-product-name');
+
+const darzaProductDescription =
+    document.getElementById('darza-product-description');
+
+if (darzaProductName && darzaProductDescription) {
+
+    const darzaObserver = new MutationObserver(() => {
+
+        document.getElementById('popup-product-name')
+            .textContent = darzaProductName.textContent;
+
+        document.getElementById('popup-product-description')
+            .textContent = darzaProductDescription.textContent;
+
+        if (!darzaPopup.open) {
+            darzaPopup.showModal();
+        }
+
+    });
+
+    darzaObserver.observe(darzaProductName, {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+}
+
+darzaPopup.addEventListener('click', function(event) {
+    if (event.target === darzaPopup) {
+        darzaPopup.close();
+    }
+});
+</script>
 </body>
 </html>

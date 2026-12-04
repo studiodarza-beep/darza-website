@@ -1,12 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARZA | Official Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#691d29">
+<title>DARZA | دارزا</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #691d29;
+    color: #d6c6ab;
+    font-family: Arial, sans-serif;
+}
+
+.intro {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo {
+    width: min(680px, 90vw, 72svh);
+    height: auto;
+    display: block;
+    animation: reveal 2.5s ease-out both;
+}
+
+.line {
+    width: 80px;
+    height: 1px;
+    background: #d6c6ab;
+    animation: expand 2s 1s ease both;
+}
+
+.subtitle {
+    margin-top: 25px;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    animation: reveal 2s 1.5s ease both;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.65;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes expand {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 80px;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>DARZA</h1>
-    <p>Coming Soon</p>
+
+<main class="intro">
+
+    <img class="logo"
+         src="./110.jpg.jpeg"
+         alt="DARZA - دارزا">
+
+    <div class="line"></div>
+
+    <p class="subtitle">Coming Soon</p>
+
+    <footer class="footer">
+        DARZA © 2026
+    </footer>
+
+</main>
+
 </body>
 </html>

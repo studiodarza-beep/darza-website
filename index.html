@@ -525,6 +525,187 @@ footer p {
 
 </section>
 
+<section id="furniture" class="darza-shop">
+
+<style>
+.darza-shop {
+    background: #f3efe6;
+    color: #691d29;
+    padding: 90px 8%;
+}
+
+.darza-shop-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.darza-shop-header h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 76px);
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.darza-shop-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.darza-room {
+    position: relative;
+    width: 100%;
+}
+
+.darza-room img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.darza-point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: #691d29;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 7px #ffffff35;
+    transition: background .3s;
+}
+
+.darza-point:hover,
+.darza-point:focus-visible {
+    background: #ad8d60;
+}
+
+.darza-product {
+    background: #691d29;
+    color: #d6c6ab;
+    padding: 35px;
+    text-align: center;
+}
+
+.darza-product h3 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.darza-product p {
+    line-height: 1.8;
+}
+
+@media(max-width:600px) {
+    .darza-shop {
+        padding: 60px 5%;
+    }
+    .darza-point {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+}
+</style>
+
+<div class="darza-shop-header">
+
+    <p class="darza-shop-label">
+        THE DARZA EXPERIENCE
+    </p>
+
+    <h2>Shop the <em>Space.</em></h2>
+
+    <p>
+        Discover the details. Select a piece.
+        Make it yours.
+    </p>
+
+</div>
+
+<div class="darza-room">
+
+    <img src="./hero.jpg"
+         alt="DARZA interactive living room"
+         loading="lazy">
+
+    <button type="button" class="darza-point"
+        style="left:35%;top:58%;"
+        aria-label="Discover the sofa"
+        onclick="darzaSelect(0)">+</button>
+
+    <button type="button" class="darza-point"
+        style="left:85%;top:73%;"
+        aria-label="Discover the armchair"
+        onclick="darzaSelect(1)">+</button>
+
+    <button type="button" class="darza-point"
+        style="left:48%;top:77%;"
+        aria-label="Discover the coffee table"
+        onclick="darzaSelect(2)">+</button>
+
+    <button type="button" class="darza-point"
+        style="left:94%;top:56%;"
+        aria-label="Discover the lamp"
+        onclick="darzaSelect(3)">+</button>
+
+</div>
+
+<div class="darza-product" aria-live="polite">
+
+    <p class="darza-shop-label">
+        THE SIGNATURE COLLECTION
+    </p>
+
+    <h3 id="darza-product-name">
+        Discover your favourite piece.
+    </h3>
+
+    <p id="darza-product-description">
+        Select any point to explore the design.
+    </p>
+
+</div>
+
+<script>
+function darzaSelect(index) {
+    const products = [
+        {
+            name: "The Signature Sofa",
+            description: "Soft curves, generous seating and timeless elegance."
+        },
+        {
+            name: "The Burgundy Armchair",
+            description: "A sculptural silhouette with rich burgundy upholstery."
+        },
+        {
+            name: "The Stone Coffee Table",
+            description: "Organic proportions inspired by natural stone."
+        },
+        {
+            name: "The Brass Table Lamp",
+            description: "Warm metallic tones and refined ambient lighting."
+        }
+    ];
+
+    document.getElementById(
+        "darza-product-name"
+    ).textContent = products[index].name;
+
+    document.getElementById(
+        "darza-product-description"
+    ).textContent = products[index].description;
+}
+</script>
+
+</section>
+
 </main>
 
 <footer>

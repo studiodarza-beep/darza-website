@@ -5,86 +5,333 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#691d29">
-<title>DARZA | دارزا</title>
+<title>DARZA | Interior & Furniture</title>
 
 <style>
+:root {
+    --burgundy: #691d29;
+    --beige: #d6c6ab;
+    --cream: #f5f0e8;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: #691d29;
-    color: #d6c6ab;
+    background: var(--cream);
+    color: var(--burgundy);
     font-family: Arial, sans-serif;
 }
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* INTRO SCREEN */
+
 .intro {
-    min-height: 100svh;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--burgundy);
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    animation: introExit 0.9s ease 2s forwards;
+    pointer-events: none;
+}
+
+.intro img {
+    width: min(500px, 85vw);
+    animation: logoReveal 1.5s ease both;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes introExit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 6%;
+    color: var(--cream);
+}
+
+.brand {
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+nav a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.6;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 100svh;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 120px 8%;
+    color: var(--cream);
+    background: var(--burgundy);
 }
 
-.logo {
-    width: min(680px, 90vw, 72svh);
-    height: auto;
-    display: block;
-    animation: reveal 2.5s ease-out both;
-}
-
-.line {
-    width: 80px;
-    height: 1px;
-    background: #d6c6ab;
-    animation: expand 2s 1s ease both;
-}
-
-.subtitle {
-    margin-top: 25px;
-    font-size: 11px;
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    animation: reveal 2s 1.5s ease both;
-}
-
-.footer {
+.hero-image {
     position: absolute;
-    bottom: 25px;
-    font-size: 10px;
-    letter-spacing: 3px;
-    opacity: 0.65;
+    inset: 0;
+    background: url('./hero.jpg') center center / cover no-repeat;
+    animation: cinematic 18s ease-out both;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(25,15,12,0.70),
+        rgba(25,15,12,0.22),
+        rgba(25,15,12,0.12)
+    );
+}
+
+@keyframes cinematic {
+    from { transform: scale(1.07); }
+    to { transform: scale(1); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: reveal 1.5s ease 2.5s both;
 }
 
 @keyframes reveal {
     from {
         opacity: 0;
-        transform: translateY(15px) scale(0.97);
+        transform: translateY(25px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-@keyframes expand {
-    from {
-        width: 0;
-        opacity: 0;
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(45px, 7vw, 100px);
+    line-height: 1.05;
+}
+
+h1 em {
+    font-weight: normal;
+    color: var(--beige);
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 28px 0;
+}
+
+.explore {
+    display: inline-block;
+    padding: 17px 30px;
+    border: 1px solid var(--beige);
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: 0.4s;
+}
+
+.explore:hover {
+    background: var(--beige);
+    color: var(--burgundy);
+}
+
+.scroll-note {
+    position: absolute;
+    bottom: 30px;
+    right: 6%;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 110px 10%;
+    text-align: center;
+}
+
+.section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.about p {
+    max-width: 680px;
+    margin: 30px auto 0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* SERVICES */
+
+.services {
+    padding: 90px 8%;
+    background: var(--burgundy);
+    color: var(--beige);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.service {
+    border-top: 1px solid var(--beige);
+    padding-top: 25px;
+}
+
+.service span {
+    font-size: 12px;
+}
+
+.service h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 25px 0 15px;
+}
+
+.service p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--cream);
+    padding: 50px 8%;
+    text-align: center;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 22px;
+        padding: 24px 5%;
     }
-    to {
-        width: 80px;
-        opacity: 1;
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        padding: 160px 7% 80px;
+    }
+
+    .hero-overlay {
+        background: rgba(25,15,12,0.48);
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        padding: 75px 7%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .intro {
+        display: none;
+    }
+
     * {
         animation: none !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -92,21 +339,124 @@ body {
 
 <body>
 
-<main class="intro">
+<div class="intro" aria-hidden="true">
+    <img src="./110.jpg.jpeg" alt="">
+</div>
 
-    <img class="logo"
-         src="./110.jpg.jpeg"
-         alt="DARZA - دارزا">
+<header>
+    <a class="brand" href="#home">DARZA</a>
 
-    <div class="line"></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#interiors">Interiors</a>
+        <a href="#furniture">Furniture</a>
+    </nav>
+</header>
 
-    <p class="subtitle">Coming Soon</p>
+<main>
 
-    <footer class="footer">
-        DARZA © 2026
-    </footer>
+<section class="hero" id="home">
+
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            Interior Design & Furniture
+        </p>
+
+        <h1>
+            Designed for life.<br>
+            <em>Defined by you.</em>
+        </h1>
+
+        <p class="hero-description">
+            Thoughtfully designed spaces.
+            Distinctive furniture.
+            A reflection of who you are.
+        </p>
+
+        <a href="#about" class="explore">
+            EXPLORE DARZA
+        </a>
+
+    </div>
+
+    <div class="scroll-note">
+        SCROLL TO DISCOVER ↓
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="section-label">
+        THE DARZA PHILOSOPHY
+    </div>
+
+    <h2>
+        Every space has a story.
+    </h2>
+
+    <p>
+        At DARZA, we believe design is more than
+        aesthetics. It is the art of creating spaces
+        that reflect individuality, elevate everyday
+        living and bring beauty and functionality
+        together.
+    </p>
+
+</section>
+
+<section class="services" id="services">
+
+    <div class="section-label">
+        WHAT WE DO
+    </div>
+
+    <h2>From vision to reality.</h2>
+
+    <div class="services-grid">
+
+        <article class="service" id="interiors">
+            <span>01</span>
+            <h3>Interior Design</h3>
+            <p>
+                Thoughtful residential and commercial
+                spaces, tailored to your lifestyle
+                and identity.
+            </p>
+        </article>
+
+        <article class="service" id="furniture">
+            <span>02</span>
+            <h3>Furniture</h3>
+            <p>
+                Curated collections and bespoke
+                furniture designed around your space.
+            </p>
+        </article>
+
+        <article class="service">
+            <span>03</span>
+            <h3>Execution</h3>
+            <p>
+                3D visualization, technical drawings,
+                project execution and supervision.
+            </p>
+        </article>
+
+    </div>
+
+</section>
 
 </main>
+
+<footer>
+    <p>DARZA © 2026</p>
+</footer>
 
 </body>
 </html>

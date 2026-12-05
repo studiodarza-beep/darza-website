@@ -674,7 +674,7 @@ footer p {
 </div>
 
 <script>
-function darzaSelect(index) {
+function darzaSelect(index) {     const images = ["sofa.jpg", "armchair.jpg", "table.jpg"];     const image = document.getElementById("popup-product-image");     image.hidden = !images[index];     if (images[index]) image.src = images[index];
     const products = [
         {
             name: "The Sculptural Sofa",
@@ -932,7 +932,7 @@ The Sculptural Sofa        </h3>
             THE SIGNATURE COLLECTION
         </p>
 
-        <h2 id="popup-product-name"></h2>
+        <img id="popup-product-image" alt="" style="width:100%;height:240px;object-fit:contain;display:block;margin-bottom:20px;"> <h2 id="popup-product-name"></h2>
 
         <p id="popup-product-description"></p>
 

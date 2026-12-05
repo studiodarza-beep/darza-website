@@ -675,7 +675,7 @@ footer p {
 
 <script>
 function darzaSelect(index) {     const images = ["sofa.jpg", "armchair.jpg", "table.jpg"];     const image = document.getElementById("popup-product-image");     image.hidden = !images[index];     if (images[index]) image.src = images[index];
-    const products = [
+    const details = ["Curved silhouette | Textured upholstery | Warm beige", "Rounded silhouette | Burgundy upholstery | Brushed gold-tone base", "Circular form | Travertine-inspired finish | Warm natural beige"]; document.getElementById("popup-product-details").textContent = details[index] || "Further details coming soon"; const products = [
         {
             name: "The Sculptural Sofa",
             description: "Soft curves, generous seating and timeless elegance."
@@ -937,7 +937,7 @@ The Sculptural Sofa        </h3>
         <p id="popup-product-description"></p>
 
         <div class="darza-popup-detail">
-            PRODUCT DETAILS — COMING SOON
+            <span id="popup-product-details"></span>
         </div>
 
         <button class="darza-popup-order" disabled>

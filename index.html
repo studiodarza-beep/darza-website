@@ -351,7 +351,7 @@ footer p {
         <a href="#about">About</a>
         <a href="#interiors">Interiors</a>
         <a href="#furniture">Furniture</a>
-    <a href="#contact">Contact</a> </nav>
+    <a href="#contact">Contact</a> <a href="#" id="language-toggle" lang="ar" style="border:1px solid currentColor;padding:5px 10px;">عربي</a> </nav>
 </header>
 
 <main>
@@ -990,5 +990,5 @@ darzaPopup.addEventListener('click', function(event) {
     }
 });
 </script>
-</body>
+<script> (function(){ const toggle = document.getElementById("language-toggle"); const translations = { Home:"الرئيسية", About:"من نحن", Interiors:"التصميم الداخلي", Furniture:"الأثاث", Contact:"تواصل معنا" };  function setLanguage(lang){ const ar = lang === "ar"; document.documentElement.lang = lang; document.documentElement.dir = ar ? "rtl" : "ltr";  document.querySelectorAll("header nav a:not(#language-toggle)").forEach(link=>{ if(!link.dataset.en) link.dataset.en = link.textContent.trim(); link.textContent = ar ? (translations[link.dataset.en] || link.dataset.en) : link.dataset.en; });  toggle.textContent = ar ? "EN" : "عربي"; toggle.lang = ar ? "en" : "ar"; localStorage.setItem("darza-language",lang); }  toggle.addEventListener("click",function(e){ e.preventDefault(); setLanguage(document.documentElement.lang === "ar" ? "en" : "ar"); });  setLanguage(localStorage.getItem("darza-language") || "en"); })(); </script> </body>
 </html>

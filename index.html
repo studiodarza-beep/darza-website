@@ -739,23 +739,18 @@ function darzaSelect(index) { window.darzaSelectedIndex = index;     const image
         and details that make a space your own.
     </p>
 
-    <div style="
-        display:flex;
-        justify-content:center;
-        flex-wrap:wrap;
-        gap:35px;
-        margin-top:45px;
-        padding-bottom:25px;
-        border-bottom:1px solid #691d29;
-        font-size:12px;
-        letter-spacing:3px;
-    ">
+   <details style="margin-top:45px; padding-bottom:25px; border-bottom:1px solid #691d29; text-align:start;">
+    <summary style="cursor:pointer; list-style:none; font-size:14px; letter-spacing:3px;">
+        ☰ CATEGORIES
+    </summary>
+    <div style="display:flex; flex-direction:column; gap:20px; padding-top:25px; font-size:12px; letter-spacing:3px;">
         <span>ALL COLLECTION</span>
         <span>SEATING</span>
         <span>TABLES</span>
         <span>LIGHTING</span>
         <span>ACCESSORIES</span>
     </div>
+</details>
 <div style="
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
